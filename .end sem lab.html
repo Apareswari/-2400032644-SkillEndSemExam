@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Project Gallery</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1f2933, #3b82f6, #ec4899);
+      color: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 15px;
+    }
+
+    .gallery-wrapper {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      max-width: 1100px;
+      width: 100%;
+      padding: 28px 26px 32px;
+      backdrop-filter: blur(14px);
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .gallery-header h1 {
+      font-size: 2rem;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .gallery-header p {
+      font-size: 0.95rem;
+      color: #cbd5f5;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      transition: transform 0.25s ease, box-shadow 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-item::after {
+      content: "View Project";
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 0.85rem;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.95), transparent);
+      color: #e5e7eb;
+      opacity: 0;
+      transform: translateY(35%);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.8);
+      border-color: #60a5fa;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.07);
+    }
+
+    .gallery-item:hover::after {
+      opacity: 1;
+      transform: translateY(0%);
+    }
+
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background-color: rgba(15, 23, 42, 0.88);
+      padding: 25px 18px;
+    }
+
+    .modal-content-wrapper {
+      max-width: 900px;
+      margin: auto;
+      position: relative;
+      animation: zoomIn 0.25s ease-out;
+    }
+
+    .modal-img {
+      width: 100%;
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-caption {
+      margin-top: 10px;
+      color: #e5e7eb;
+      font-size: 0.95rem;
+      text-align: left;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: -16px;
+      right: -16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #ef4444;
+      color: #f9fafb;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .close-btn:hover {
+      transform: scale(1.05);
+      background: #dc2626;
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.9);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 600px) {
+      .gallery-wrapper {
+        padding: 18px 16px 22px;
+      }
+      .gallery-header h1 {
+        font-size: 1.45rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="gallery-wrapper">
+    <header class="gallery-header">
+      <h1>Student Project Gallery</h1>
+      <p>Click any project snapshot to view it in a large modal view.</p>
+    </header>
+
+    <div class="gallery-grid">
+      <!-- Example images (replace src with your own) -->
+      <div class="gallery-item">
+        <img
+          src="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg"
+          alt="Weather App UI project"
+        />
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="https://images.pexels.com/photos/3861964/pexels-photo-3861964.jpeg"
+          alt="E‑commerce dashboard project"
+        />
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg"
+          alt="Data visualization project"
+        />
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg"
+          alt="Portfolio website design"
+        />
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="https://images.pexels.com/photos/1181468/pexels-photo-1181468.jpeg"
+          alt="Mobile app prototype"
+        />
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg"
+          alt="Machine learning project"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="imgModal" class="modal">
+    <div class="modal-content-wrapper">
+      <button class="close-btn" id="modalClose">&times;</button>
+      <img id="modalImage" class="modal-img" src="" alt="Expanded project" />
+      <p id="modalCaption" class="modal-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("imgModal");
+    const modalImg = document.getElementById("modalImage");
+    const modalCaption = document.getElementById("modalCaption");
+    const closeBtn = document.getElementById("modalClose");
+
+    const galleryItems = document.querySelectorAll(".gallery-item img");
+
+    galleryItems.forEach((img) => {
+      img.addEventListener("click", () => {
+        modal.style.display = "block";
+        modalImg.src = img.src;
+        modalCaption.textContent = img.alt;
+      });
+    });
+
+    closeBtn.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+
+    window.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
